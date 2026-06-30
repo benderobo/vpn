@@ -10,7 +10,7 @@ export default async function AdminPage() {
   });
 
   // Convert dates to strings for passing to Client Component
-  const serializedOrders = orders.map(order => ({
+  const serializedOrders = orders.map((order: { id: number; template: string; previews: string; questionnaire: string; status: string; createdAt: Date }) => ({
     ...order,
     createdAt: order.createdAt.toISOString(),
   }));
