@@ -63,8 +63,8 @@ export default function AdminPanel({ initialOrders }: { initialOrders: Order[] }
         </thead>
         <tbody className="divide-y divide-gray-200">
           {orders.map((order) => {
-            const quest = JSON.parse(order.questionnaire || "{}");
-            const previews = JSON.parse(order.previews || "[]");
+            const quest = order.parsedQuestionnaire;
+            const previews = order.parsedPreviews;
 
             return (
               <tr key={order.id} className="hover:bg-gray-50">
