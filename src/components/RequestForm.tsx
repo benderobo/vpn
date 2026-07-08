@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+const inputClasses = "w-full border-gray-300 rounded-lg shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500 border";
+
 export default function RequestForm() {
   const [template, setTemplate] = useState("Свадебный альбом");
   const [previewFiles, setPreviewFiles] = useState<string>("");
@@ -65,7 +67,7 @@ export default function RequestForm() {
             id="template"
             value={template}
             onChange={(e) => setTemplate(e.target.value)}
-            className="w-full border-gray-300 rounded-lg shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500 border"
+            className={inputClasses}
             required
           >
             <option value="Свадебный альбом">Свадебный альбом</option>
@@ -84,7 +86,7 @@ export default function RequestForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Например, Анна (Telegram: @anna)"
-            className="w-full border-gray-300 rounded-lg shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500 border"
+            className={inputClasses}
             required
           />
         </div>
@@ -99,7 +101,7 @@ export default function RequestForm() {
             value={previewFiles}
             onChange={(e) => setPreviewFiles(e.target.value)}
             placeholder="https://disk.yandex.ru/..., https://..."
-            className="w-full border-gray-300 rounded-lg shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500 border"
+            className={inputClasses}
           />
           <p className="text-xs text-gray-500 mt-1">Прикрепите ссылки на облако с вашими фотографиями.</p>
         </div>
@@ -114,7 +116,7 @@ export default function RequestForm() {
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             placeholder="Опишите ваши пожелания, имена молодоженов, дату мероприятия и т.д."
-            className="w-full border-gray-300 rounded-lg shadow-sm p-3 focus:ring-blue-500 focus:border-blue-500 border"
+            className={inputClasses}
           ></textarea>
         </div>
 
