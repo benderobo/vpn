@@ -1,0 +1,12 @@
+🔒 Fix Unvalidated Input on API Submit Endpoint
+
+🎯 **What:** The API `/api/submit` endpoint was missing input validation, meaning any type of object, string, or number could be passed directly from the `req.json()` body into the `prisma.order.create` function for the fields `template`, `previews`, and `questionnaire`.
+
+⚠️ **Risk:** Left unfixed, an attacker could supply malformed JSON payloads. Passing unexpected types (like nested objects or arrays when strings are expected) to Prisma can result in runtime errors, 500 status codes (Denial of Service), or theoretically complex query injection scenarios if Prisma's safeguards are bypassed.
+
+🛡️ **Solution:** Added a robust but simple type validation block directly inside the API handler.
+- It ensures `template` is a string.
+- It ensures `previews` is an array composed strictly of strings.
+- It ensures `questionnaire` is a non-null object (and notably, not an array, as arrays evaluate to objects in JavaScript).
+- If validation fails, it safely and gracefully returns a `400 Bad Request` before calling Prisma.
+- The commit also includes Jest setup and a full test suite verifying these type safety guardrails are functioning properly.
