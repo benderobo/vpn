@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { safeJSONParse } from "@/lib/utils";
 
 const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL || "https://n8n.example.com/webhook/gemini-agent";
 
@@ -28,8 +29,8 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         orderId: order.id,
         template: order.template,
-        previews: JSON.parse(order.previews),
-        questionnaire: JSON.parse(order.questionnaire),
+        previews: safeJSONParse(order.previews, []),
+        questionnaire: safeJSONParse(order.questionnaire, {}),
       }),
     });
 

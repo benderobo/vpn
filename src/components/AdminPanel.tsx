@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { safeJSONParse } from "@/lib/utils";
 
 type Order = {
   id: number;
@@ -20,8 +21,8 @@ export default function AdminPanel({ initialOrders }: { initialOrders: Order[] }
   const [orders, setOrders] = useState<ParsedOrder[]>(() => {
     return initialOrders.map(order => ({
       ...order,
-      parsedQuestionnaire: JSON.parse(order.questionnaire || "{}"),
-      parsedPreviews: JSON.parse(order.previews || "[]"),
+      parsedQuestionnaire: safeJSONParse(order.questionnaire, {}),
+      parsedPreviews: safeJSONParse(order.previews, []),
     }));
   });
   const [loadingId, setLoadingId] = useState<number | null>(null);
@@ -63,8 +64,8 @@ export default function AdminPanel({ initialOrders }: { initialOrders: Order[] }
         </thead>
         <tbody className="divide-y divide-gray-200">
           {orders.map((order) => {
-            const quest = JSON.parse(order.questionnaire || "{}");
-            const previews = JSON.parse(order.previews || "[]");
+            const quest = safeJSONParse<{name?: string; details?: string}>(order.questionnaire, {});
+            const previews = safeJSONParse<string[]>(order.previews, []);
 
             return (
               <tr key={order.id} className="hover:bg-gray-50">
