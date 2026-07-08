@@ -6,6 +6,19 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { template, previews, questionnaire } = body;
 
+    if (
+      typeof template !== "string" ||
+      !Array.isArray(previews) ||
+      !previews.every((p) => typeof p === "string") ||
+      typeof questionnaire !== "object" || Array.isArray(questionnaire) ||
+      questionnaire === null
+    ) {
+      return NextResponse.json(
+        { success: false, error: "Invalid input data" },
+        { status: 400 }
+      );
+    }
+
     const order = await prisma.order.create({
       data: {
         template: template,
