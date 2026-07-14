@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MeshStick for Reticulum
 
-## Getting Started
+This project provides support for the USB LoRa modem "MeshStick" in the Reticulum network stack.
+It includes a user-space driver for the CH341 USB-to-SPI bridge and the SX1262 LoRa module.
 
-First, run the development server:
+## Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The stack consists of three main components:
+1. `ch341_driver.py`: A `pyusb`-based driver for the CH341 chip in MEM/SPI mode, with GPIO support for controlling CS, RESET, BUSY, and IRQ lines.
+2. `sx1262_driver.py`: A driver for the Semtech SX1262 LoRa transceiver, handling SPI communication, register access, and state management.
+3. `MeshStickInterface.py`: A custom Reticulum interface that integrates the driver stack into the Reticulum ecosystem, allowing standard RNS communication over the MeshStick hardware.
+
+## Requirements
+
+- Python 3
+- `pyusb` (for libusb interaction)
+- `rnstransport` (Reticulum Network Stack)
+- `libusb-1.0` installed on your system.
+
+## Setup & Run
+
+1. Clone the repository.
+2. Ensure you have the udev rules set up so that your user can access the CH341 USB device, or run as root.
+3. Add the `MeshStickInterface` to your Reticulum config.
+
+Example Reticulum `config`:
+```ini
+[[MeshStick]]
+  type = MeshStickInterface
+  frequency = 868000000
+  bandwidth = 125000
+  tx_power = 22
+  spreading_factor = 9
+  coding_rate = 5
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Disclaimer
+This is an experimental driver.
